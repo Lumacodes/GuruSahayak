@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Force light color scheme so native OS dropdown popups never appear dark -->
+  <meta name="color-scheme" content="light" />
+  <title>GuruSahayak — AI Multi-Grade Teaching Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <div id="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-block">
+        <div class="logo-mark" aria-hidden="true">गु</div>
+        <div class="logo-text">
+          <span class="logo-main">GuruSahayak</span>
+          <span class="logo-sub">AI Multi-Grade Assistant</span>
+        </div>
+      </div>
+
+      <nav class="header-nav" role="navigation" aria-label="Section navigation">
+        <button class="nav-link active" data-section="worksheet" aria-current="page">
+          <span class="nav-icon">📋</span>
+          <span class="nav-label" data-en="Worksheets" data-hi="वर्कशीट">Worksheets</span>
+        </button>
+        <button class="nav-link" data-section="blackboard">
+          <span class="nav-icon">🖊️</span>
+          <span class="nav-label" data-en="Visual Aids" data-hi="दृश्य सहायक">Visual Aids</span>
+        </button>
+        <button class="nav-link" data-section="planner">
+          <span class="nav-icon">📅</span>
+          <span class="nav-label" data-en="Planner" data-hi="योजनाकार">Planner</span>
+        </button>
+        <button class="nav-link" data-section="chat">
+          <span class="nav-icon">💬</span>
+          <span class="nav-label" data-en="Doubt Solver" data-hi="संदेह समाधान">Doubt Solver</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="connection-badge" id="connectionBadge" aria-live="polite">
+          <span class="status-dot"></span>
+          <span class="badge-text" data-en="Online" data-hi="ऑनलाइन">Online</span>
+        </div>
+        <div class="lang-toggle" aria-label="Toggle language">
+          <button class="lang-pill active" id="langEN">EN</button>
+          <button class="lang-pill" id="langHI">हि</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-strip" aria-label="Application headline">
+    <div class="hero-inner">
+      <div class="hero-badge">
+        <span class="gemini-dot" aria-hidden="true"></span>
+        <span data-en="Designed for Multi-Grade Classrooms" data-hi="बहु-कक्षा शिक्षण के लिए डिज़ाइन किया गया">Designed for Multi-Grade Classrooms</span>
+      </div>
+      <h1 class="hero-title">
+        <span data-en="Teach Multiple Grades," data-hi="एक साथ कई कक्षाएं पढ़ाएं,">Teach Multiple Grades,</span>
+        <span class="hero-accent" data-en="With One Simple Tool" data-hi="एक सरल उपकरण के साथ">With One Simple Tool</span>
+      </h1>
+      <p class="hero-sub"
+        data-en="AI-powered tools for Indian teachers to save time and handle differentiated learning needs in seconds."
+        data-hi="भारतीय शिक्षकों के लिए समय बचाने और कुछ ही सेकंड में विभिन्न सीखने की जरूरतों को संभालने के लिए AI उपकरण।">
+        AI-powered tools for Indian teachers to save time and handle differentiated learning needs in seconds.
+      </p>
+    </div>
+  </section>
+
+  <main class="app-main" id="appMain">
+
+    <section class="app-section" id="section-worksheet" aria-label="Worksheet Generator">
+      <div class="section-header">
+        <div class="section-icon" aria-hidden="true">📋</div>
+        <div>
+          <h2 class="section-title" data-en="Differentiated Worksheet Creator" data-hi="विभेदित वर्कशीट क्रिएटर">Differentiated Worksheet Creator</h2>
+          <p class="section-desc" data-en="Generate grade-appropriate variants for the same topic to manage multi-level classrooms."
+            data-hi="बहु-स्तरीय कक्षाओं को संभालने के लिए एक ही विषय के लिए कक्षा-अनुरूप वर्कशीट बनाएं।">
+            Generate grade-appropriate variants for the same topic to manage multi-level classrooms.</p>
+        </div>
+      </div>
+
+      <div class="controls-panel">
+        <div class="control-row">
+          <div class="control-group">
+            <label for="subjectSelect" class="control-label" data-en="Subject" data-hi="विषय">Subject</label>
+            <select id="subjectSelect" class="control-select">
+              <option value="math" data-en="Mathematics" data-hi="गणित">Mathematics</option>
+              <option value="science" data-en="Science" data-hi="विज्ञान">Science</option>
+              <option value="english" data-en="English Language" data-hi="अंग्रेजी भाषा">English Language</option>
+              <option value="evs" data-en="EVS" data-hi="पर्यावरण अध्ययन (EVS)">Environmental Studies (EVS)</option>
+              <option value="hindi" data-en="Hindi" data-hi="हिंदी">Hindi</option>
+              <option value="social" data-en="Social Studies" data-hi="सामाजिक अध्ययन">Social Studies</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="topicInput" class="control-label" data-en="Topic / Chapter" data-hi="विषय / अध्याय">Topic / Chapter</label>
+            <input type="text" id="topicInput" class="control-input" placeholder="e.g., Fractions, Water Cycle, Verbs..." />
+          </div>
+
+          <div class="control-group">
+            <label for="gradeSelect" class="control-label" data-en="Target Class" data-hi="लक्ष्य कक्षा">Target Class</label>
+            <select id="gradeSelect" class="control-select">
+              <option value="1">Class 1</option>
+              <option value="2">Class 2</option>
+              <option value="3" selected>Class 3</option>
+              <option value="4">Class 4</option>
+              <option value="5">Class 5</option>
+              <option value="6">Class 6</option>
+              <option value="7">Class 7</option>
+              <option value="8">Class 8</option>
+              <option value="9">Class 9</option>
+              <option value="10">Class 10</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="worksheetDifficulty" class="control-label" data-en="Difficulty" data-hi="कठिनाई स्तर">Difficulty</label>
+            <select id="worksheetDifficulty" class="control-select">
+              <option value="easy" data-en="Basic" data-hi="बुनियादी">Basic</option>
+              <option value="medium" selected data-en="Standard" data-hi="मानक">Standard</option>
+              <option value="hard" data-en="Advanced" data-hi="उन्नत">Advanced</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button class="btn-primary" id="generateWorksheetBtn">
+            <span class="btn-icon">✨</span>
+            <span data-en="Generate Worksheet" data-hi="वर्कशीट बनाएं">Generate Worksheet</span>
+          </button>
+          <button class="btn-secondary" id="printWorksheetBtn" disabled>
+            <span class="btn-icon">🖨️</span>
+            <span data-en="Print / PDF" data-hi="प्रिंट / PDF">Print / PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="output-area" id="worksheetOutputArea">
+        <div class="output-placeholder" id="worksheetPlaceholder">
+          <div class="placeholder-icon" aria-hidden="true">📄</div>
+          <p data-en="Your multi-level content will appear here." data-hi="आपकी बहु-स्तरीय सामग्री यहाँ दिखाई देगी।">
+            Your multi-level content will appear here.</p>
+        </div>
+        <div class="loading-state hidden" id="worksheetLoading">
+          <div class="loader-ring"></div>
+          <p data-en="Creating content in local language..." data-hi="स्थानीय भाषा में सामग्री बना रहे हैं...">
+            Creating content in local language...</p>
+        </div>
+        <div class="worksheet-content hidden" id="worksheetContent"></div>
+      </div>
+    </section>
+
+    <section class="app-section" id="section-blackboard" aria-label="Visual Aid Generator" hidden>
+      <div class="section-header">
+        <div class="section-icon" aria-hidden="true">🔳</div>
+        <div>
+          <h2 class="section-title" data-en="Blackboard Illustration Guide" data-hi="ब्लैकबोर्ड चित्रण मार्गदर्शिका">Blackboard Illustration Guide</h2>
+          <p class="section-desc" data-en="Step-by-step descriptions to help you draw diagrams on a physical blackboard." 
+            data-hi="भौतिक ब्लैकबोर्ड पर आरेख बनाने में आपकी सहायता के लिए चरण-दर-चरण निर्देश।">
+            Step-by-step descriptions to help you draw diagrams on a physical blackboard.</p>
+        </div>
+      </div>
+
+      <div class="controls-panel">
+        <div class="control-row">
+          <div class="control-group" style="flex:2">
+            <label for="conceptInput" class="control-label" data-en="Concept Name" data-hi="अवधारणा का नाम">Concept Name</label>
+            <input type="text" id="conceptInput" class="control-input" placeholder="e.g., Photosynthesis, Solar System..." />
+          </div>
+          <div class="control-group">
+            <label for="bbGrade" class="control-label" data-en="Student Level" data-hi="छात्र स्तर">Student Level</label>
+            <select id="bbGrade" class="control-select">
+              <option value="1-3" data-en="Primary (1-3)" data-hi="प्राथमिक (1-3)">Primary (1-3)</option>
+              <option value="4-5" selected data-en="Upper Primary (4-5)" data-hi="उच्च प्राथमिक (4-5)">Upper Primary (4-5)</option>
+              <option value="6-8" data-en="Middle (6-8)" data-hi="माध्यमिक (6-8)">Middle (6-8)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="chips-row">
+          <span class="chips-label" data-en="Quick diagrams:" data-hi="त्वरित आरेख:">Quick diagrams:</span>
+          <button class="chip" data-concept="Water Cycle">💧 Water Cycle</button>
+          <button class="chip" data-concept="Leaf Structure">🍃 Leaf Structure</button>
+          <button class="chip" data-concept="Solar System">🪐 Solar System</button>
+        </div>
+
+        <div class="action-row">
+          <button class="btn-primary" id="generateBlackboardBtn">
+            <span class="btn-icon">🖍️</span>
+            <span data-en="Get Drawing Steps" data-hi="चित्रकारी चरण प्राप्त करें">Get Drawing Steps</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="output-area" id="blackboardOutputArea">
+        <div class="output-placeholder" id="blackboardPlaceholder">
+          <div class="placeholder-icon" aria-hidden="true">🖍️</div>
+          <p data-en="Drawing instructions will appear here." data-hi="चित्रकारी के निर्देश यहाँ दिखाई देंगे।">Drawing instructions will appear here.</p>
+        </div>
+        <div class="loading-state hidden" id="blackboardLoading">
+          <div class="loader-ring"></div>
+          <p data-en="Generating illustration guide..." data-hi="चित्रण मार्गदर्शिका बना रहे हैं...">Generating illustration guide...</p>
+        </div>
+        <div class="blackboard-content hidden" id="blackboardContent"></div>
+      </div>
+    </section>
+
+    <section class="app-section" id="section-planner" aria-label="Lesson Planner" hidden>
+      <div class="section-header">
+        <div class="section-icon" aria-hidden="true">📅</div>
+        <div>
+          <h2 class="section-title" data-en="Daily Class Planner" data-hi="दैनिक कक्षा योजनाकार">Daily Class Planner</h2>
+          <p class="section-desc" data-en="Organise activities for different grades throughout the school day." 
+            data-hi="पूरे स्कूल के दिन विभिन्न श्रेणियों के लिए गतिविधियों को व्यवस्थित करें।">
+            Organise activities for different grades throughout the school day.</p>
+        </div>
+      </div>
+
+      <div class="controls-panel">
+        <div class="control-row">
+          <div class="control-group">
+            <label for="timeSlot" class="control-label" data-en="Time Slot" data-hi="समय स्लॉट">Time Slot</label>
+            <input type="text" id="timeSlot" class="control-input" placeholder="e.g., 10:00 AM" />
+          </div>
+          <div class="control-group">
+            <label for="plannerGrade" class="control-label" data-en="Class" data-hi="कक्षा">Class</label>
+            <select id="plannerGrade" class="control-select">
+              <option value="1">Class 1</option>
+              <option value="2">Class 2</option>
+              <option value="3">Class 3</option>
+              <option value="4">Class 4</option>
+              <option value="5">Class 5</option>
+            </select>
+          </div>
+          <div class="control-group" style="flex:2">
+            <label for="activityTopic" class="control-label" data-en="Topic" data-hi="विषय">Topic</label>
+            <input type="text" id="activityTopic" class="control-input" placeholder="e.g., Math Activity" />
+          </div>
+          <div class="control-group">
+            <label for="plannerSubject" class="control-label" data-en="Subject" data-hi="विषय">Subject</label>
+            <select id="plannerSubject" class="control-select">
+              <option value="math">Math</option>
+              <option value="science">Science</option>
+              <option value="english">English</option>
+              <option value="hindi">Hindi</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button class="btn-primary" id="addLessonBtn">
+            <span data-en="Add to List" data-hi="सूची में जोड़ें">Add to List</span>
+          </button>
+          <button class="btn-secondary" id="clearPlannerBtn">
+            <span data-en="Clear All" data-hi="सभी हटाएं">Clear All</span>
+          </button>
+          <button class="btn-secondary" id="printPlannerBtn">
+            <span data-en="Print Planner" data-hi="प्रिंट योजना">Print Planner</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="output-area planner-area" id="plannerOutputArea">
+        <div class="table-wrap" id="plannerTableWrap">
+          <table class="planner-table" id="plannerTable">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Class</th>
+                <th>Subject</th>
+                <th>Topic</th>
+                <th class="no-print"></th>
+              </tr>
+            </thead>
+            <tbody id="plannerTbody"></tbody>
+          </table>
+        </div>
+        <div id="plannerEmpty" class="planner-empty hidden">
+          <p data-en="No lessons added yet. Use the form above to plan your day." data-hi="अभी तक कोई पाठ नहीं जोड़ा गया। अपना दिन योजना बनाने के लिए ऊपर दिए गए फॉर्म का उपयोग करें।">
+            No lessons added yet. Use the form above to plan your day.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="app-section" id="section-chat" aria-label="Doubt Solver AI" hidden>
+      <div class="section-header">
+        <div class="section-icon" aria-hidden="true">💬</div>
+        <div>
+          <h2 class="section-title" data-en="Localized Concept Explainer" data-hi="स्थानीय अवधारणा स्पष्टीकरण">Localized Concept Explainer</h2>
+          <p class="section-desc" data-en="Get clear, simple explanations for students in their local language." 
+            data-hi="छात्रों के लिए उनकी स्थानीय भाषा में स्पष्ट, सरल व्याख्या प्राप्त करें।">
+            Get clear, simple explanations for students in their local language.</p>
+        </div>
+      </div>
+
+      <div class="chat-container" id="chatContainer">
+        <div class="chat-messages" id="chatMessages">
+          <div class="chat-message assistant">
+            <div class="message-avatar">🤖</div>
+            <div class="message-bubble">
+              <p data-en="नमस्ते! Ask me any student question and I will explain it simply for their level." 
+                 data-hi="नमस्ते! मुझे कोई भी छात्र प्रश्न पूछें और मैं उनके स्तर के लिए इसे सरल रूप से समझाऊंगा।">
+                नमस्ते! Ask me any student question and I will explain it simply for their level.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="chat-typing hidden" id="chatTyping">
+          <span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>
+        </div>
+        <div class="chat-input-area">
+          <textarea id="chatInput" rows="1" placeholder="Student question..." class="chat-textarea"></textarea>
+          <button id="sendChatBtn" class="chat-send-btn">➤</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
